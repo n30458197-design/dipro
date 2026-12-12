@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directorio de Perfiles</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header>
+    <h1>Comunidad de Perfiles</h1>
+    <p>Explora los perfiles o agrega uno nuevo</p>
+  </header>
+
+  <!-- Formulario para crear una tarjeta nueva -->
+  <section class="creador">
+    <h2>Crear nueva tarjeta</h2>
+    <form id="form-perfil">
+      <input type="text" id="nombre" placeholder="Nombre (ej. Jeiden)" required>
+      <input type="text" id="rol" placeholder="Rol o descripción corta" required>
+      <input type="url" id="enlace" placeholder="Enlace a GitHub o red (https://...)" required>
+      <button type="submit">+ Crear tarjeta en pantalla</button>
+    </form>
+  </section>
+
+  <!-- Contenedor donde aparecen todas las tarjetas -->
+  <main class="galeria" id="galeria">
+    <article class="tarjeta">
+      <img src="https://placehold.co" alt="Foto de Jeiden">
+      <h2>Jeiden</h2>
+      <p>Desarrollador web en formación.</p>
+      <a href="https://github.com" target="_blank">Ver perfil</a>
+    </article>
+  </main>
+
+  <!-- Código JavaScript que crea la tarjeta al enviar -->
+  <script>
+    const formulario = document.getElementById('form-perfil');
+    const galeria = document.getElementById('galeria');
+
+    formulario.addEventListener('submit', function(evento) {
+      evento.preventDefault(); // Evita que la página se recargue
+
+      // 1. Capturamos lo que escribió el usuario
+      const nombre = document.getElementById('nombre').value;
+      const rol = document.getElementById('rol').value;
+      const enlace = document.getElementById('enlace').value;
+
+      // 2. Creamos la nueva tarjeta HTML
+      const nuevaTarjeta = document.createElement('article');
+      nuevaTarjeta.className = 'tarjeta';
+      nuevaTarjeta.innerHTML = `
+        <img src="https://placehold.co" alt="Foto de ${nombre}">
+        <h2>${nombre}</h2>
+        <p>${rol}</p>
+        <a href="${enlace}" target="_blank">Ver perfil</a>
+      `;
+
+      // 3. La agregamos a la galería y limpiamos el formulario
+      galeria.appendChild(nuevaTarjeta);
+      formulario.reset();
+    });
+  </script>
+
+</body>
+</html>
